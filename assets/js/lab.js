@@ -13,7 +13,7 @@
 
   const navHtml = S.labs.map(l => `<a href="lab.html?id=${l.id}"${l.id === lab.id ? ' class="on" aria-current="page"' : ''}>${esc(l.name)}</a>`).join('');
   $('#labNav').innerHTML = navHtml;
-  $('#mnav').innerHTML = '<a href="./">← Home</a>' + navHtml;
+  $('#mnav').innerHTML = '<a href="index.html">← Home</a>' + navHtml;
 
   $('#crumb').textContent = lab.id;
   const tag = $('#labTag'); tag.textContent = lab.tag + ' LAB'; tag.style.color = lab.color;

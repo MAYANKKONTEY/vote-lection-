@@ -147,7 +147,7 @@
     },
     share() { share(); return ['<span class="t-g">share sheet opened.</span> <span class="t-d">one share = one more builder in the club.</span>']; },
     qr() { setTimeout(() => { location.href = 'qr.html'; }, 500); return ['<span class="t-d">opening printable QR poster…</span>']; },
-    play() { setTimeout(() => { location.href = 'play/ganesha/'; }, 700); return ['<span class="t-g">launching ganesha: the divine quest…</span>', '<span class="t-d">every obstacle hides a lesson.</span>']; },
+    play() { setTimeout(() => { location.href = 'play/ganesha/index.html'; }, 700); return ['<span class="t-g">launching ganesha: the divine quest…</span>', '<span class="t-d">every obstacle hides a lesson.</span>']; },
     github() { return [`→ ${link(S.socials.find(s => s.id === 'github').url, 'github.com/MAYANKKONTEY')}`, `<span class="t-d">this site's source:</span> ${link(S.repo, S.repo.replace('https://', ''))}`]; },
     vote() { pledge(); return ['<span class="t-g">✓ pledge recorded on this device.</span>', 'Real voting happens through the official NIAT club election.', `Vote <span class="t-o">${esc(S.name)}</span> for ${esc(S.running)}. Let's ship.`]; },
     neofetch() {

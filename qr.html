@@ -17,9 +17,9 @@
 </head>
 <body>
 <header class="bar">
-  <a class="logo" href="./" aria-label="CHOUDHARY OS home"><b>CHOUDHARY</b><span class="lo">OS</span> <small>v2.0 · qr</small></a>
+  <a class="logo" href="index.html" aria-label="CHOUDHARY OS home"><b>CHOUDHARY</b><span class="lo">OS</span> <small>v2.0 · qr</small></a>
   <div class="spacer"></div>
-  <a class="vote" href="./#vote">VOTE MAYANK</a>
+  <a class="vote" href="index.html#vote">VOTE MAYANK</a>
 </header>
 <main>
   <div class="panel poster">
@@ -31,10 +31,10 @@
     <p class="foot">Scan for the 90-day plan, 6 labs and real projects<br>Mayank Choudhary · candidate for President</p>
   </div>
   <div class="tools">
-    <button class="btn pri" type="button" onclick="window.print()">Print poster</button>
+    <button class="btn pri" type="button" id="printBtn" onclick="window.print()">Print poster</button>
     <button class="btn" type="button" id="dlBtn">Download QR (SVG)</button>
     <button class="btn" type="button" id="copyBtn">Copy link</button>
-    <a class="btn" href="./">← Back to site</a>
+    <a class="btn" href="index.html">← Back to site</a>
   </div>
 </main>
 <div id="toasts" aria-live="polite"></div>
@@ -43,7 +43,9 @@
 <script src="assets/vendor/qrcode.js"></script>
 <script>
 (() => {
-  const { siteUrl, copy } = window.KOS;
+  const { siteUrl, copy, embedded } = window.KOS;
+  // Printing and downloads are blocked inside embedded viewers, so only offer them on the open web.
+  if (embedded) { document.getElementById('printBtn').hidden = true; document.getElementById('dlBtn').hidden = true; }
   const url = siteUrl();
   const qr = qrcode(0, 'M');
   qr.addData(url); qr.make();

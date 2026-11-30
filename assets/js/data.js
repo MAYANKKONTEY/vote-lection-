@@ -17,6 +17,8 @@ window.SITE = {
 
   // Canonical public URL (used for link previews). Sharing and the QR page use the live URL automatically.
   url: "https://mayankkontey.github.io/mayank-for-president/",
+  // Link used when the page runs inside the claude.ai artifact viewer.
+  artifactUrl: "https://claude.ai/artifact/BEnDtpJfCXLt1WvNuN9gft",
   repo: "https://github.com/MAYANKKONTEY/mayank-for-president",
 
   socials: [
@@ -80,7 +82,7 @@ window.SITE = {
       stack: ["JavaScript", "Canvas API", "HTML/CSS"],
       image: "assets/img/projects/ganesha.webp",
       imageAlt: "Title screen of Ganesha: The Divine Quest",
-      play: "play/ganesha/",
+      play: "play/ganesha/index.html",
       repo: "https://github.com/MAYANKKONTEY/GANESHA-THE-DIVINE-QUEST"
     },
     {

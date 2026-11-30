@@ -74,8 +74,10 @@
   }
 
   /* ---------- sharing ---------- */
+  const embedded = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
   const siteUrl = () => {
-    if (/^https?:$/.test(location.protocol)) return new URL('./', location.href).href.replace(/index\.html$/, '');
+    if (embedded && S.artifactUrl) return S.artifactUrl;
+    if (/^https?:$/.test(location.protocol)) return new URL('./', location.href).href;
     return S.url;
   };
   const shareText = `Build it. Ship it. Show it. Vote ${S.name} for ${S.club} President.`;
@@ -128,6 +130,6 @@
     renderXP();
   }
 
-  window.KOS = { S, $, $$, store, state, level, renderXP, addXP, toast, beep, share, copy, siteUrl, shareLinks, shareText, icon };
+  window.KOS = { S, $, $$, embedded, store, state, level, renderXP, addXP, toast, beep, share, copy, siteUrl, shareLinks, shareText, icon };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeader); else initHeader();
 })();
