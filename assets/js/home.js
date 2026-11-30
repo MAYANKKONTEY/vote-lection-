@@ -11,6 +11,8 @@
   /* hero socials + id card */
   html('#socials', S.socials.map(s => `<a class="soc" href="${esc(s.url)}" target="_blank" rel="noopener">${icon(s.id)}${esc(s.label)}</a>`).join(''));
   const gh = S.socials.find(s => s.id === 'github');
+  const liP = S.socials.find(s => s.id === 'linkedin');
+  const waP = S.socials.find(s => s.id === 'whatsapp');
   html('#idcard', `
     <dt>name</dt><dd>${esc(S.name)}</dd>
     <dt>handle</dt><dd>@${esc(S.handle)}</dd>
@@ -18,6 +20,8 @@
     <dt>stack</dt><dd>Python · JS · Claude · Streamlit</dd>
     <dt>shipping</dt><dd>AI agents, Claude skills, web apps</dd>
     <dt>code</dt><dd><a href="${esc(gh.url)}" target="_blank" rel="noopener">github.com/MAYANKKONTEY</a></dd>
+    <dt>linkedin</dt><dd><a href="${esc(liP.url)}" target="_blank" rel="noopener">${esc(liP.short)}</a></dd>
+    <dt>whatsapp</dt><dd><a href="${esc(waP.url)}" target="_blank" rel="noopener">${esc(waP.short)}</a></dd>
     <dt>status</dt><dd class="ok">● building in public</dd>`);
 
   /* countdown (only when a date is configured) */
@@ -77,7 +81,9 @@
   /* share buttons */
   const L = shareLinks();
   const wa = $('#waBtn'); if (wa) wa.href = L.whatsapp;
-  const li = $('#liShare'); if (li) li.href = L.linkedin;
+  const liS = $('#liShare'); if (liS) liS.href = L.linkedin;
+  const waC = $('#waContact'); if (waC) { waC.href = waP.url; waC.textContent = waP.short; }
+  const liC = $('#liContact'); if (liC) liC.href = liP.url;
   const xb = $('#xShare'); if (xb) xb.href = L.x;
   const sb = $('#shareBtn'); if (sb) sb.addEventListener('click', share);
   const cb = $('#copyBtn'); if (cb) cb.addEventListener('click', () => copy(siteUrl()));

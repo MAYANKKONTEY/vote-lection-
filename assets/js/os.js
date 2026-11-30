@@ -80,6 +80,7 @@
         '  <span class="t-o">labs</span> · <span class="t-o">lab &lt;name&gt;</span>         ai · dev · create · hack · open · career',
         '  <span class="t-o">play</span>                  play a game I built',
         '  <span class="t-o">why</span>                   why vote for me, in 10 seconds',
+        '  <span class="t-o">contact</span>               WhatsApp + LinkedIn',
         '  <span class="t-o">socials</span> · <span class="t-o">share</span> · <span class="t-o">qr</span>   spread the word',
         '  <span class="t-o">vote</span>                  make your pledge',
         '  <span class="t-o">neofetch</span> · <span class="t-o">clear</span> · <span class="t-o">theme</span> · <span class="t-o">matrix</span> · <span class="t-o">history</span>',
@@ -145,6 +146,10 @@
     socials() {
       return S.socials.map(s => `${esc(pad(s.id, 10))}→ ${link(s.url, s.short)}`);
     },
+    contact() {
+      const wa = S.socials.find(s => s.id === 'whatsapp'), li = S.socials.find(s => s.id === 'linkedin');
+      return ['<span class="t-w">talk to me directly</span>', `whatsapp  → ${link(wa.url, wa.short)}`, `linkedin  → ${link(li.url, li.short)}`, '<span class="t-d">ideas for the club, questions, or want to help? message me.</span>'];
+    },
     share() { share(); return ['<span class="t-g">share sheet opened.</span> <span class="t-d">one share = one more builder in the club.</span>']; },
     qr() { setTimeout(() => { location.href = 'qr.html'; }, 500); return ['<span class="t-d">opening printable QR poster…</span>']; },
     play() { setTimeout(() => { location.href = 'play/ganesha/index.html'; }, 700); return ['<span class="t-g">launching ganesha: the divine quest…</span>', '<span class="t-d">every obstacle hides a lesson.</span>']; },
@@ -179,7 +184,7 @@
     manifesto: 'cat manifesto.md', 'cat manifesto': 'cat manifesto.md',
     projects: 'ls projects', 'ls ~/projects': 'ls projects',
     plan: 'plan --first-90-days', 'cat plan.md': 'plan --first-90-days',
-    'sudo vote': 'vote', 'sudo vote --president': 'vote', 'ls -la': 'ls -a', 'ls labs': 'labs', game: 'play', 'play ganesha': 'play'
+    whatsapp: 'contact', linkedin: 'contact', 'cat contact': 'contact', 'sudo vote': 'vote', 'sudo vote --president': 'vote', 'ls -la': 'ls -a', 'ls labs': 'labs', game: 'play', 'play ganesha': 'play'
   };
 
   let hist = [], hi = 0;

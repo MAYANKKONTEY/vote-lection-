@@ -23,6 +23,7 @@ window.SITE = {
 
   socials: [
     { id: "linkedin",  label: "LinkedIn",  url: "https://www.linkedin.com/in/mayank-kontey-312770370/", short: "in/mayank-kontey" },
+    { id: "whatsapp",  label: "WhatsApp",  url: "https://wa.me/919368022282", short: "+91 93680 22282" },
     { id: "github",    label: "GitHub",    url: "https://github.com/MAYANKKONTEY",  short: "@MAYANKKONTEY" },
     { id: "instagram", label: "Instagram", url: "https://instagram.com/mayankkontey", short: "@mayankkontey" },
     { id: "x",         label: "X",         url: "https://x.com/mayankkontey",       short: "@mayankkontey" },

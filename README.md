@@ -48,7 +48,7 @@ Everything you'd want to change lives in one file: [`assets/js/data.js`](assets/
 
 | Field | What it controls |
 |---|---|
-| `socials` | LinkedIn, GitHub, Instagram, X and YouTube links |
+| `socials` | LinkedIn, WhatsApp, GitHub, Instagram, X and YouTube links |
 | `electionDate` | Set it (e.g. `"2026-12-15T10:00:00+05:30"`) to show a live countdown on the ID card |
 | `projects` | Project cards and the `ls projects` / `open` commands |
 | `claudeApps` | "Built with Claude" cards. Add a public `url` to turn "demo on request" into a link |
@@ -102,5 +102,5 @@ Built with Claude and shipped with [claude-repo-launcher](https://github.com/MAY
 Voting happens through the official NIAT club election process. This site is a campaign page.
 
 <div align="center">
-  <sub>Built by <b>Mayank Choudhary</b> · <a href="https://www.linkedin.com/in/mayank-kontey-312770370/">LinkedIn</a> · <a href="https://github.com/MAYANKKONTEY">GitHub</a> · <a href="https://instagram.com/mayankkontey">Instagram</a></sub>
+  <sub>Built by <b>Mayank Choudhary</b> · <a href="https://www.linkedin.com/in/mayank-kontey-312770370/">LinkedIn</a> · <a href="https://wa.me/919368022282">WhatsApp</a> · <a href="https://github.com/MAYANKKONTEY">GitHub</a> · <a href="https://instagram.com/mayankkontey">Instagram</a></sub>
 </div>
