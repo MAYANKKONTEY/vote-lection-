@@ -64,7 +64,10 @@
   }).join(''));
 
   html('#apps', S.claudeApps.map(a => `<div class="panel app reveal"><b>${esc(a.name)}</b><p>${esc(a.blurb)}</p>${a.url ? `<a class="go" href="${esc(a.url)}" target="_blank" rel="noopener">open ↗</a>` : '<span class="go">demo on request</span>'}</div>`).join(''));
-  html('#moreApps', S.moreApps.map(n => `<span class="pill">${esc(n)}</span>`).join(''));
+  html('#moreApps', S.moreApps.map(n => `<span class="pill">${esc(n)}</span>`).join('') +
+    (S.privateRepos || []).map(n => `<span class="pill" title="Private repo">🔒 ${esc(n)}</span>`).join(''));
+  html('#content', (S.content || []).map(n => `<span class="pill">${esc(n)}</span>`).join(''));
+  const cc = $('#contentCount'); if (cc) cc.textContent = (S.content || []).length;
   html('#learning', S.learning.map(l => `<a class="pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join(''));
   const ac = $('#appCount'); if (ac) ac.textContent = appCount;
 

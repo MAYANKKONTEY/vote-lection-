@@ -115,7 +115,28 @@ window.SITE = {
     { name: "NEXMIND", blurb: "AI learning platform built around a Stanford-style curriculum.", url: "" },
     { name: "How MCP Works", blurb: "Animated explainer: how an AI app discovers and calls tools over the Model Context Protocol.", url: "" }
   ],
-  moreApps: ["JEE Physics Prep Loop", "Focus Room", "Unload", "Sem 3 Sprint", "The Strategy Game", "Sonic Orbit", "Creativity Test", "Kontey Flywheel"],
+  moreApps: ["Life OS", "Creation100xAI", "JEE Physics Prep Loop", "Sem 3 Sprint", "Focus Room", "Unload", "Creative Log", "Daily Routine", "Today's Missions", "Challenge Wheel", "The Strategy Game", "Creativity Test", "Sonic Orbit", "Kontey Flywheel", "The Builder's Reel", "Journey"],
+
+  /* ---------- Private repos (named only, no links) ---------- */
+  privateRepos: ["Kont Brain OS", "Kont Exam Mentor"],
+
+  /* ---------- Content made with Claude ---------- */
+  content: [
+    "How LLMs Work · slide deck",
+    "Claude Full Course 2026 · study guide",
+    "Advanced Prompt Engineering · study guide",
+    "How to Use Claude in 2026 · YouTube script",
+    "n8n Nodes Explained · YouTube script",
+    "Notion + Claude client onboarding · system + script",
+    "The Mom Test, Decoded · content pack",
+    "Anthropic IPO Decoded · carousel",
+    "5 Startup Numbers, Decoded · carousel",
+    "Build The Future · carousel",
+    "Creation 100x Creator-Founder Playbook",
+    "Creation 100x Podcast · year-1 plan",
+    "Website Business Playbook",
+    "Mayank Kontey · design system"
+  ],
 
   /* ---------- Learning in public ---------- */
   learning: [

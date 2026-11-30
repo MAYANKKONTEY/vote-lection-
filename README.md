@@ -23,7 +23,7 @@ Most club campaigns are a poster and a promise. This one is proof: a terminal yo
 
 - **Working terminal**: `help`, `whoami`, `ls projects`, `open issuelens`, `lab ai`, `play`, `neofetch` and more, with history (↑/↓), tab completion and three hidden CTF flags
 - **XP and missions**: every visitor gets an operator name and levels up from `VIEWER` to `PRESIDENT'S SQUAD` by exploring (saved on their device)
-- **Real projects**: IssueLens, LinkedIn Post Automation, claude-repo-launcher, Ganesha, Build in Public 365 and Creation 100x, each with a code link
+- **Real projects**: IssueLens, LinkedIn Post Automation, claude-repo-launcher, Ganesha, Build in Public 365 and Creation 100x, each with a code link, plus 20 apps and 14 decks, guides and scripts built with Claude
 - **Playable game**: [Ganesha: The Divine Quest](play/ganesha/) runs inside the site at `/play/ganesha/`
 - **Six labs**: AI & Agents, Full-Stack, Creator, Hackathons, Open Source and Internships, each with four missions and a progress bar (`lab.html?id=ai`)
 - **Spread the word**: WhatsApp, LinkedIn and X share links, copy link, native share sheet, and a printable [QR poster](qr.html) that always points at the live URL
