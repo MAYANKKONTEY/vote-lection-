@@ -2,9 +2,9 @@
   <h1>CHOUDHARY OS</h1>
   <p><b>Mayank Choudhary for President of the Advanced Tech Club. A campaign site that works like an operating system.</b></p>
 
-  <a href="https://mayankkontey.github.io/mayank-for-president/"><img src="https://img.shields.io/badge/Live_site-Open-FF7A1A?style=for-the-badge&labelColor=0E0919" alt="Open the live site"></a>
+  <a href="https://mayankkontey.github.io/vote-lection-/"><img src="https://img.shields.io/badge/Live_site-Open-FF7A1A?style=for-the-badge&labelColor=0E0919" alt="Open the live site"></a>
   <img src="https://img.shields.io/badge/HTML_·_CSS_·_JS-no_build_step-A78BFA?style=for-the-badge&labelColor=0E0919" alt="HTML, CSS and JavaScript with no build step">
-  <img src="https://img.shields.io/github/last-commit/MAYANKKONTEY/mayank-for-president?style=for-the-badge&labelColor=0E0919&color=4ADE80" alt="Last commit">
+  <img src="https://img.shields.io/github/last-commit/MAYANKKONTEY/vote-lection-?style=for-the-badge&labelColor=0E0919&color=4ADE80" alt="Last commit">
 
   <p><a href="#features">Features</a> · <a href="#quick-start">Quick start</a> · <a href="#edit-the-campaign">Edit the campaign</a> · <a href="#deploy">Deploy</a></p>
 </div>
@@ -33,11 +33,11 @@ Most club campaigns are a poster and a promise. This one is proof: a terminal yo
 ## Quick start
 
 ```bash
-git clone https://github.com/MAYANKKONTEY/mayank-for-president
+git clone https://github.com/MAYANKKONTEY/vote-lection-
 ```
 
 ```bash
-cd mayank-for-president && python3 -m http.server 8000
+cd vote-lection- && python3 -m http.server 8000
 ```
 
 Open http://localhost:8000. Any static file server works.
@@ -57,11 +57,11 @@ Everything you'd want to change lives in one file: [`assets/js/data.js`](assets/
 
 ## Deploy
 
-**GitHub Pages** (free): repo **Settings → Pages → Deploy from a branch → `main` / root**. The site goes live at `https://mayankkontey.github.io/mayank-for-president/`.
+**GitHub Pages** (free): repo **Settings → Pages → Deploy from a branch → `main` / root**. The site goes live at `https://mayankkontey.github.io/vote-lection-/`.
 
 **Vercel** (one click):
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/MAYANKKONTEY/mayank-for-president)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/MAYANKKONTEY/vote-lection-)
 
 If the final URL changes, update `url` in `data.js` and the absolute URLs in the `<head>` of `index.html`, `robots.txt` and `sitemap.xml`.
 

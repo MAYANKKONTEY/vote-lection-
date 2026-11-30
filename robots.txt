@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://mayankkontey.github.io/mayank-for-president/sitemap.xml
+Sitemap: https://mayankkontey.github.io/vote-lection-/sitemap.xml

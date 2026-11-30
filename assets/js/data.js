@@ -16,10 +16,10 @@ window.SITE = {
   electionDate: null,
 
   // Canonical public URL (used for link previews). Sharing and the QR page use the live URL automatically.
-  url: "https://mayankkontey.github.io/mayank-for-president/",
+  url: "https://mayankkontey.github.io/vote-lection-/",
   // Link used when the page runs inside the claude.ai artifact viewer.
   artifactUrl: "https://claude.ai/artifact/BEnDtpJfCXLt1WvNuN9gft",
-  repo: "https://github.com/MAYANKKONTEY/mayank-for-president",
+  repo: "https://github.com/MAYANKKONTEY/vote-lection-",
 
   socials: [
     { id: "linkedin",  label: "LinkedIn",  url: "https://www.linkedin.com/in/mayank-kontey-312770370/", short: "in/mayank-kontey" },
