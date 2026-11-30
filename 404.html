@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · CHOUDHARY OS</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:grid;place-items:center;padding:16px;background:#07060d;color:#f5f3ff;font-family:'JetBrains Mono',ui-monospace,Menlo,monospace;
+    background-image:radial-gradient(700px 400px at 80% -10%,rgba(139,92,246,.25),transparent 60%),radial-gradient(600px 380px at 0% 110%,rgba(255,122,26,.16),transparent 60%)}
+  .t{width:min(620px,100%);border:1px solid rgba(160,130,255,.2);border-radius:14px;background:rgba(22,18,40,.7);padding:22px;font-size:14px;line-height:1.8}
+  .p{color:#ffa463}.r{color:#f87171}.d{color:#6f698c}
+  a{color:#0b0710;background:linear-gradient(135deg,#ff7a1a,#ffa463);text-decoration:none;font-weight:700;padding:9px 14px;border-radius:10px;display:inline-block;margin-top:14px}
+</style>
+</head>
+<body>
+  <div class="t">
+    <div><span class="p">guest@choudhary-os:~$</span> cd <span id="path">this-page</span></div>
+    <div><span class="r">404:</span> no such page. it was probably never shipped.</div>
+    <div class="d">(unlike everything on the main site)</div>
+    <a id="home" href="/">cd ~ → back to the campaign</a>
+  </div>
+<script>
+  // Works on GitHub Pages (project path) and on Vercel (root).
+  var seg = location.pathname.split('/').filter(Boolean);
+  var base = (location.hostname.endsWith('github.io') && seg.length) ? '/' + seg[0] + '/' : '/';
+  document.getElementById('home').href = base;
+  document.getElementById('path').textContent = decodeURIComponent(location.pathname);
+</script>
+</body>
+</html>

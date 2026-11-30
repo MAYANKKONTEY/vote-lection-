@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Poster · Mayank Choudhary for President</title>
+<meta name="description" content="Scan to see Mayank Choudhary's plan for the Advanced Tech Club. Printable campaign poster.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="Mayank Choudhary for President · QR poster">
+<meta property="og:image" content="https://mayankkontey.github.io/mayank-for-president/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="./" aria-label="CHOUDHARY OS home"><b>CHOUDHARY</b><span class="lo">OS</span> <small>v2.0 · qr</small></a>
+  <div class="spacer"></div>
+  <a class="vote" href="./#vote">VOTE MAYANK</a>
+</header>
+<main>
+  <div class="panel poster">
+    <div class="kicker">ADVANCED TECH CLUB · ELECTIONS</div>
+    <h1>VOTE<br><span class="grad">MAYANK</span></h1>
+    <p class="three">BUILD IT. SHIP IT. SHOW IT.</p>
+    <div class="qrbox" id="qr" role="img" aria-label="QR code linking to the campaign site"></div>
+    <div class="url" id="qrUrl"></div>
+    <p class="foot">Scan for the 90-day plan, 6 labs and real projects<br>Mayank Choudhary · candidate for President</p>
+  </div>
+  <div class="tools">
+    <button class="btn pri" type="button" onclick="window.print()">Print poster</button>
+    <button class="btn" type="button" id="dlBtn">Download QR (SVG)</button>
+    <button class="btn" type="button" id="copyBtn">Copy link</button>
+    <a class="btn" href="./">← Back to site</a>
+  </div>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/vendor/qrcode.js"></script>
+<script>
+(() => {
+  const { siteUrl, copy } = window.KOS;
+  const url = siteUrl();
+  const qr = qrcode(0, 'M');
+  qr.addData(url); qr.make();
+  const svg = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+  document.getElementById('qr').innerHTML = svg;
+  document.getElementById('qrUrl').textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  document.getElementById('copyBtn').addEventListener('click', () => copy(url));
+  document.getElementById('dlBtn').addEventListener('click', () => {
+    const blob = new Blob([svg], { type: 'image/svg+xml' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'vote-mayank-qr.svg';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+})();
+</script>
+</body>
+</html>

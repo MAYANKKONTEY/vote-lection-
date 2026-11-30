@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labs · Mayank Choudhary for President</title>
+<meta name="description" content="Six labs in Mayank Choudhary's Advanced Tech Club: AI & Agents, Full-Stack, Creator, Hackathons, Open Source and Internships. Each with missions you can start today.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Labs · Mayank Choudhary for President">
+<meta property="og:description" content="Six labs, four missions each. Pick one and start shipping.">
+<meta property="og:image" content="https://mayankkontey.github.io/mayank-for-president/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the lab</a>
+<header class="bar">
+  <a class="logo" href="./" aria-label="CHOUDHARY OS home"><b>CHOUDHARY</b><span class="lo">OS</span> <small>v2.0 · labs</small></a>
+  <nav class="nav" aria-label="Labs" id="labNav"></nav>
+  <div class="spacer"></div>
+  <div class="xpbox" aria-label="Your progress">
+    <div><span id="opname">guest</span> · <span class="lvl" id="lvl">L1 · VIEWER</span> · <span id="xp">0</span> XP</div>
+    <div class="xpbar"><i id="xpfill"></i></div>
+  </div>
+  <button class="ibtn menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav">☰</button>
+  <a class="vote" href="./#vote">VOTE MAYANK</a>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menu"></nav>
+
+<main id="lab">
+  <div class="lab-hero">
+    <div class="crumbs"><a href="./">~/campaign</a> / <a href="./#plan">labs</a> / <span id="crumb">ai</span></div>
+    <div class="tagbig" id="labTag">AI</div>
+    <h1 id="labName">AI &amp; Agents</h1>
+    <p class="lead" id="labPitch"></p>
+  </div>
+
+  <div class="lab-grid">
+    <div>
+      <div class="label" style="margin-bottom:10px">Missions · tick them off as you go</div>
+      <div class="panel lab-missions" id="missionList"></div>
+    </div>
+    <aside class="lab-side">
+      <div class="panel">
+        <div class="label">Your progress</div>
+        <div style="font-family:var(--display);font-size:28px;font-weight:800;margin-top:8px"><span id="doneCount">0</span>/<span id="totalCount">4</span></div>
+        <div class="prog"><i id="progFill"></i></div>
+        <p class="hint">Saved on this device. Each mission adds XP to your CHOUDHARY OS level.</p>
+      </div>
+      <div class="panel">
+        <div class="label">First project</div>
+        <h3 id="starter"></h3>
+        <div class="label" style="margin-top:16px">What you'll ship</div>
+        <p class="ok" style="font-family:var(--mono);font-size:13px;margin-top:6px">✓ <span id="labOut"></span></p>
+        <div class="label" style="margin-top:16px">Tools</div>
+        <div class="pills" id="labTools" style="margin-top:8px"></div>
+      </div>
+      <div class="panel promise">
+        <span class="badge">IF MAYANK IS PRESIDENT</span>
+        <p style="margin-top:10px">This lab runs every week, with a squad lead and a shared repo. Your work ends up live, posted, and on your portfolio.</p>
+        <a href="./#vote">pledge your vote →</a>
+      </div>
+    </aside>
+  </div>
+
+  <section style="padding-top:64px">
+    <div class="label">Other labs</div>
+    <div class="others" id="others"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <span>CHOUDHARY OS · Advanced Tech Club Elections <span id="year">2026</span></span>
+    <nav aria-label="Links"><a href="./">Home</a><a href="./#proof">Projects</a><a href="qr.html">QR poster</a><a data-social="linkedin" target="_blank" rel="noopener">LinkedIn</a><a data-social="github" target="_blank" rel="noopener">GitHub</a></nav>
+  </div>
+</footer>
+<div id="toasts" aria-live="polite"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/lab.js"></script>
+</body>
+</html>

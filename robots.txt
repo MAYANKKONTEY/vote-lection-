@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mayankkontey.github.io/mayank-for-president/sitemap.xml

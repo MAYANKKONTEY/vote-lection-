@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Ganesha: The Divine Quest · by Mayank Choudhary</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="../../" style="position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;z-index:9999;font:700 12px ui-monospace,Menlo,monospace;color:#fff;background:rgba(7,6,13,.7);border:1px solid rgba(255,164,99,.5);padding:7px 11px;border-radius:9px;text-decoration:none">← Vote Mayank</a>
+<canvas id="game-canvas"></canvas>
+<div id="vignette"></div>
+<div id="toast-layer" aria-live="polite"></div>
+
+<!-- ============ TITLE SCREEN ============ -->
+<section id="screen-title" class="screen active" aria-label="Title screen">
+  <div class="title-particle" aria-hidden="true"></div>
+  <div class="title-wrap">
+    <p class="eyebrow-lotus" aria-hidden="true">॥</p>
+    <h1 class="title-main">GANESHA</h1>
+    <h2 class="title-sub">The Divine Quest</h2>
+    <p class="title-tagline">Every obstacle hides a lesson.</p>
+    <nav class="menu-stack">
+      <button class="btn btn-primary" data-action="begin-journey">Begin Journey</button>
+      <button class="btn" data-action="divine-run">Divine Run</button>
+      <button class="btn" data-action="how-to-play">How to Play</button>
+      <button class="btn" data-action="settings">Settings</button>
+      <button class="btn" data-action="credits">Credits</button>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ HOW TO PLAY ============ -->
+<section id="screen-howto" class="screen" aria-label="How to play">
+  <div class="panel">
+    <h2 class="panel-title">How to Play</h2>
+    <div class="howto-grid">
+      <div class="howto-item"><span class="howto-key">← / A</span><span class="howto-key">→ / D</span><p>Switch lanes</p></div>
+      <div class="howto-item"><span class="howto-key">↑ / W / Space</span><p>Jump over low obstacles</p></div>
+      <div class="howto-item"><span class="howto-key">↓ / S</span><p>Slide under overhead obstacles</p></div>
+      <div class="howto-item"><span class="howto-key">Swipe</span><p>On mobile: swipe to move, jump, slide</p></div>
+    </div>
+    <p class="howto-lore">Your own reactions shape the world. Panic, and fog thickens. Rage through lanes, and the path grows unstable. Chase every glittering risk, and traps multiply. Play with a steady mind, and the road opens before you.</p>
+    <button class="btn btn-primary" data-action="back-title">Back</button>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="screen-settings" class="screen" aria-label="Settings">
+  <div class="panel">
+    <h2 class="panel-title">Settings</h2>
+    <div class="settings-list">
+      <label class="setting-row"><span>Music</span><input type="checkbox" id="opt-music" checked></label>
+      <label class="setting-row"><span>Sound Effects</span><input type="checkbox" id="opt-sfx" checked></label>
+      <label class="setting-row"><span>Reduced Motion</span><input type="checkbox" id="opt-reduced-motion"></label>
+      <label class="setting-row"><span>High Contrast</span><input type="checkbox" id="opt-high-contrast"></label>
+      <div class="setting-row"><span>Difficulty</span>
+        <select id="opt-difficulty">
+          <option value="normal">Normal</option>
+          <option value="focus">Focus</option>
+          <option value="master" id="opt-master-lock" disabled>Master (locked)</option>
+        </select>
+      </div>
+      <div class="setting-row setting-reset"><span>Erase Save Data</span><button class="btn btn-small btn-danger" data-action="reset-save">Reset</button></div>
+    </div>
+    <button class="btn btn-primary" data-action="back-title">Back</button>
+  </div>
+</section>
+
+<!-- ============ CREDITS ============ -->
+<section id="screen-credits" class="screen" aria-label="Credits">
+  <div class="panel">
+    <h2 class="panel-title">Credits</h2>
+    <p class="credits-text">Ganesha: The Divine Quest<br>A single-page browser game.<br><br>Design, code, art &amp; sound: procedurally generated within this file.<br><br>Inspired by the universal ideas of patience, courage and self-knowledge — built with respect, not as a literal depiction of any deity.</p>
+    <button class="btn btn-primary" data-action="back-title">Back</button>
+  </div>
+</section>
+
+<!-- ============ TEMPLE HUB ============ -->
+<section id="screen-hub" class="screen" aria-label="Temple hub">
+  <div class="hub-wrap">
+    <h2 class="hub-title">The Temple</h2>
+    <p class="hub-sub">Five paths wind outward. Choose one, or run free.</p>
+    <div class="hub-lights" id="hub-lights"></div>
+    <div class="hub-worlds" id="hub-worlds"></div>
+    <div class="menu-stack hub-menu">
+      <button class="btn" data-action="divine-run">Divine Run (Free Endless)</button>
+      <button class="btn" data-action="daily-run">Today's Divine Run</button>
+      <button class="btn" data-action="back-title">Back to Title</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUN ENTRY ============ -->
+<section id="screen-run-entry" class="screen" aria-label="Run entry">
+  <div class="panel">
+    <h2 class="panel-title" id="entry-title">Divine Run</h2>
+    <p class="entry-tagline" id="entry-tagline">How far can you go?</p>
+    <div class="entry-stats">
+      <div class="entry-stat"><span class="entry-stat-value" id="entry-best-score">0</span><span class="entry-stat-label">Best Score</span></div>
+      <div class="entry-stat"><span class="entry-stat-value" id="entry-best-distance">0m</span><span class="entry-stat-label">Best Distance</span></div>
+      <div class="entry-stat"><span class="entry-stat-value" id="entry-best-combo">×0</span><span class="entry-stat-label">Best Combo</span></div>
+    </div>
+    <button class="btn btn-primary btn-large" data-action="start-run">Run</button>
+    <button class="btn" data-action="back-hub">Back</button>
+  </div>
+</section>
+
+<!-- ============ RUN HUD (overlay during gameplay) ============ -->
+<section id="screen-hud" class="screen hud-screen" aria-label="Heads up display">
+  <div class="hud-top">
+    <div class="hud-topleft">
+      <span class="hud-world" id="hud-world">Divine Run</span>
+    </div>
+    <div class="hud-topcenter">
+      <span class="hud-distance" id="hud-distance">0 m</span>
+    </div>
+    <div class="hud-topright">
+      <span class="hud-score" id="hud-score">0</span>
+      <span class="hud-combo" id="hud-combo"></span>
+    </div>
+  </div>
+  <div class="hud-inner-balance" id="hud-inner-toast"></div>
+  <div class="hud-bottom">
+    <span class="hud-sparks">✦ <span id="hud-sparks">0</span></span>
+    <button class="btn btn-pause" data-action="pause-run" aria-label="Pause">II</button>
+  </div>
+  <div id="touch-controls">
+    <button class="touch-btn" id="touch-left" aria-label="Move left">◀</button>
+    <button class="touch-btn" id="touch-jump" aria-label="Jump">▲</button>
+    <button class="touch-btn" id="touch-slide" aria-label="Slide">▼</button>
+    <button class="touch-btn" id="touch-right" aria-label="Move right">▶</button>
+  </div>
+</section>
+
+<!-- ============ PAUSE OVERLAY ============ -->
+<section id="screen-pause" class="screen" aria-label="Paused">
+  <div class="panel">
+    <h2 class="panel-title">Paused</h2>
+    <nav class="menu-stack">
+      <button class="btn btn-primary" data-action="resume-run">Resume</button>
+      <button class="btn" data-action="restart-run">Restart</button>
+      <button class="btn" data-action="quit-to-hub">Return to Temple</button>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ REVIVAL OFFER ============ -->
+<section id="screen-revival" class="screen" aria-label="Continue the journey">
+  <div class="panel panel-golden">
+    <h2 class="panel-title">Continue the Journey?</h2>
+    <p class="revival-text">A flicker of Divine Grace remains.</p>
+    <nav class="menu-stack">
+      <button class="btn btn-primary" data-action="revive-yes">Yes — Continue</button>
+      <button class="btn" data-action="revive-no">No — End Run</button>
+    </nav>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="screen-results" class="screen" aria-label="Results">
+  <div class="panel panel-results">
+    <h2 class="panel-title" id="results-title">The Path Ends Here</h2>
+    <div class="results-grid" id="results-grid"></div>
+    <div class="results-inner" id="results-inner"></div>
+    <nav class="menu-stack">
+      <button class="btn btn-primary" data-action="run-again">Run Again</button>
+      <button class="btn" data-action="quit-to-hub">Temple</button>
+    </nav>
+  </div>
+</section>
+
+<script src="game.js"></script>
+</body>
+</html>
